@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Все истории RMW</title>
+<meta name="description" content="Все истории по порядку. В каждой герой что-то забыл. Не забывай своё: RMW напомнит вовремя и в нужном месте.">
+<meta name="theme-color" content="#ECEFF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6831954343">
+<link rel="canonical" href="https://remind-me-when.github.io/istorii/">
+<meta property="og:url" content="https://remind-me-when.github.io/istorii/">
+<meta property="og:title" content="Все истории RMW">
+<meta property="og:description" content="Все части по порядку. В каждой герой что-то забыл.">
+<meta property="og:image" content="https://remind-me-when.github.io/istorii/img/provod.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root { --mist:#ECEFF5; --card:#FBFCFE; --cobalt:#2D47C7; --on-cobalt:#fff; --ink:#111A2E; --ink-2:rgba(17,26,46,.7); --ink-3:rgba(17,26,46,.62); --line:rgba(17,26,46,.12); --signal:#FF6A2B; --tint:rgba(45,71,199,.09); --push:#E1E6EF; }
+@media (prefers-color-scheme: dark) { :root { --mist:#0F1115; --card:#191C22; --cobalt:#8A9DF5; --on-cobalt:#0F1115; --ink:#EDEFF3; --ink-2:rgba(237,239,243,.74); --ink-3:rgba(237,239,243,.62); --line:rgba(237,239,243,.12); --signal:#FF7A3D; --tint:rgba(138,157,245,.14); --push:#262B35; } }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--mist); color:var(--ink); font:17px/1.5 Onest,-apple-system,system-ui,sans-serif; padding-bottom:calc(92px + env(safe-area-inset-bottom)); }
+h1,h2 { font-family:Unbounded,Onest,sans-serif; font-weight:600; letter-spacing:-.02em; margin:0; }
+:focus-visible { outline:3px solid var(--signal); outline-offset:3px; border-radius:8px; }
+.wrap { max-width:1000px; margin:0 auto; padding:0 16px; }
+header { padding:16px 0 0; }
+.brand { display:inline-flex; align-items:center; gap:10px; min-height:44px; text-decoration:none; color:var(--ink); font:600 18px/1 Unbounded,sans-serif; }
+.brand img { width:36px; height:36px; border-radius:10px; }
+h1 { font-size:clamp(32px,9vw,56px); line-height:1.06; margin-top:20px; }
+.lead { color:var(--ink-2); margin:12px 0 20px; max-width:38ch; }
+.nets { display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; margin-bottom:20px; }
+.nets button { font:600 15px Onest,sans-serif; color:var(--ink-2); background:none; border:0; border-radius:999px; min-height:44px; padding:0 20px; cursor:pointer; }
+.nets button[aria-pressed="true"] { background:var(--cobalt); color:var(--on-cobalt); }
+.list { display:grid; gap:20px; }
+.story { background:var(--card); border:1px solid var(--line); border-radius:28px; overflow:hidden; }
+.cover img { display:block; width:100%; height:auto; aspect-ratio:9/10; object-fit:cover; }
+.body { padding:20px; }
+h2 { font-size:22px; line-height:1.2; }
+.hook { color:var(--ink-2); margin:8px 0 16px; }
+.parts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+body[data-net="ig"] .parts[data-net="tt"], body[data-net="tt"] .parts[data-net="ig"] { display:none; }
+.parts a, .parts .soon { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:48px; border-radius:14px; font-weight:600; font-size:15px; line-height:1.15; text-decoration:none; }
+.parts a { background:var(--cobalt); color:var(--on-cobalt); }
+.parts a:active { transform:scale(.97); }
+.parts .soon { background:var(--tint); color:var(--ink-3); }
+.soon small { font-weight:500; font-size:12px; }
+.saved { color:var(--ink-3); font-size:14px; margin:20px 0 8px; }
+.push { display:flex; align-items:center; gap:12px; background:var(--push); border-radius:20px; padding:12px 14px; }
+.push img { border-radius:9px; flex:none; }
+.push b,.push span { display:block; line-height:1.3; }
+.push b { font-size:16px; font-weight:600; }
+.push span { font-size:14px; color:var(--ink-3); }
+.get { position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--card); border-top:1px solid var(--line); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
+.get div { max-width:968px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.get p { margin:0; font-size:14px; line-height:1.3; color:var(--ink-2); }
+.get p b { display:block; color:var(--ink); font-size:15px; }
+.store { display:inline-flex; align-items:center; gap:8px; flex:none; background:var(--ink); color:var(--mist); text-decoration:none; border-radius:999px; min-height:52px; padding:0 22px 0 18px; font-weight:600; font-size:17px; }
+.store svg { width:20px; height:20px; fill:currentColor; }
+footer { padding:28px 0; font-size:14px; }
+footer a { color:var(--ink-3); display:inline-block; padding:12px 16px 12px 0; }
+@media (min-width:760px) { .story { display:grid; grid-template-columns:320px 1fr; } .cover img { height:100%; } .body { padding:28px; align-self:center; } h2 { font-size:28px; } }
+</style>
+</head>
+<body data-net="ig">
+<header class="wrap"><a class="brand" href="../"><img src="../img/apple-touch-icon.png" alt="">RMW</a></header>
+<main class="wrap">
+<h1>Все истории</h1>
+<p class="lead">Смотри части по порядку. В каждой истории герой что-то забыл, и с этого всё началось.</p>
+<div class="nets" role="group" aria-label="Где смотреть"><button type="button" data-n="ig" aria-pressed="true">Instagram</button><button type="button" data-n="tt" aria-pressed="false">TikTok</button></div>
+<div class="list">
+<article class="story">
+  <a class="cover" href="https://www.instagram.com/remind_me_when/reel/DhNgmggSS13/" data-ig="https://www.instagram.com/remind_me_when/reel/DhNgmggSS13/" data-tt="https://www.tiktok.com/@remind_me_when/video/7721773472057216278"><img src="img/provod.jpg" width="640" height="711" alt="Обложка истории «Провод в щитке»"></a>
+  <div class="body">
+    <h2>Провод в щитке</h2>
+    <p class="hook">Счёт за свет на двенадцать тысяч, а я всё лето жил на даче. Электрик открыл щиток и замер.</p>
+    <div class="parts" data-net="ig"><a href="https://www.instagram.com/remind_me_when/reel/DhNgmggSS13/">Часть 1</a><a href="https://www.instagram.com/remind_me_when/reel/DhNjeLRS8z3/">Часть 2</a><a href="https://www.instagram.com/remind_me_when/reel/DhNnIo8SUAG/">Часть 3</a></div>
+    <div class="parts" data-net="tt"><a href="https://www.tiktok.com/@remind_me_when/video/7721773472057216278">Часть 1</a><a href="https://www.tiktok.com/@remind_me_when/video/7721807633396567318">Часть 2</a><span class="soon">Часть 3<small>скоро</small></span></div>
+    <p class="saved">Героя спасло бы одно напоминание:</p>
+    <div class="push"><img src="../img/apple-touch-icon.png" width="38" height="38" alt=""><div><b>Передать показания счётчика</b><span>Двадцатого числа</span></div></div>
+  </div>
+</article>
+<article class="story">
+  <a class="cover" href="https://www.instagram.com/remind_me_when/reel/DhK71lZy1au/" data-ig="https://www.instagram.com/remind_me_when/reel/DhK71lZy1au/" data-tt="https://www.tiktok.com/@remind_me_when/video/7721402786738441494"><img src="img/komod.jpg" width="640" height="711" alt="Обложка истории «Дедов комод»" loading="lazy"></a>
+  <div class="body">
+    <h2>Дедов комод</h2>
+    <p class="hook">Тётки делили ковёр, а комод вынесли на помойку. Под вторым дном лежало четыреста тысяч.</p>
+    <div class="parts" data-net="ig"><a href="https://www.instagram.com/remind_me_when/reel/DhK71lZy1au/">Часть 1</a><a href="https://www.instagram.com/remind_me_when/reel/DhK-YbaS8IJ/">Часть 2</a><a href="https://www.instagram.com/remind_me_when/reel/DhLA-USSCBN/">Часть 3</a></div>
+    <div class="parts" data-net="tt"><a href="https://www.tiktok.com/@remind_me_when/video/7721402786738441494">Часть 1</a><a href="https://www.tiktok.com/@remind_me_when/video/7721436400830287106">Часть 2</a><a href="https://www.tiktok.com/@remind_me_when/video/7721741457580739862">Часть 3</a></div>
+    <p class="saved">Героя спасло бы одно напоминание:</p>
+    <div class="push"><img src="../img/apple-touch-icon.png" width="38" height="38" alt=""><div><b>Забрать дедов комод</b><span>Сегодня вечером</span></div></div>
+  </div>
+</article>
+<article class="story">
+  <a class="cover" href="https://www.instagram.com/remind_me_when/reel/Dg-oO2cSp7s/" data-ig="https://www.instagram.com/remind_me_when/reel/Dg-oO2cSp7s/" data-tt="https://www.tiktok.com/@remind_me_when/video/7721013467498548502"><img src="img/sobaka.jpg" width="640" height="711" alt="Обложка истории «Собака»" loading="lazy"></a>
+  <div class="body">
+    <h2>Собака</h2>
+    <p class="hook">Наша собака бросилась обниматься к незнакомцу. А жена сказала, что видит его впервые.</p>
+    <div class="parts" data-net="ig"><a href="https://www.instagram.com/remind_me_when/reel/Dg-oO2cSp7s/">Часть 1</a><a href="https://www.instagram.com/remind_me_when/reel/Dg-qxe0yScJ/">Часть 2</a><a href="https://www.instagram.com/remind_me_when/reel/Dg-ta2oyidG/">Часть 3</a></div>
+    <div class="parts" data-net="tt"><a href="https://www.tiktok.com/@remind_me_when/video/7721013467498548502">Часть 1</a><a href="https://www.tiktok.com/@remind_me_when/video/7721045574266408214">Часть 2</a><a href="https://www.tiktok.com/@remind_me_when/video/7721370728083229974">Часть 3</a></div>
+    <p class="saved">Героя спасло бы одно напоминание:</p>
+    <div class="push"><img src="../img/apple-touch-icon.png" width="38" height="38" alt=""><div><b>Взять пакетики и поводок</b><span>У входной двери</span></div></div>
+  </div>
+</article>
+<article class="story">
+  <a class="cover" href="https://www.instagram.com/remind_me_when/reel/Dg7idMjSPC8/" data-ig="https://www.instagram.com/remind_me_when/reel/Dg7idMjSPC8/" data-tt="https://www.tiktok.com/@remind_me_when/video/7719147173954227478"><img src="img/sosedka.jpg" width="640" height="711" alt="Обложка истории «Соседка»" loading="lazy"></a>
+  <div class="body">
+    <h2>Соседка</h2>
+    <p class="hook">Соседка вернула мне украденный телефон. А через месяц я сам отдал ей тридцать пять тысяч.</p>
+    <div class="parts" data-net="ig"><a href="https://www.instagram.com/remind_me_when/reel/Dg7idMjSPC8/">Часть 1</a><a href="https://www.instagram.com/remind_me_when/reel/Dg7lNRuSgf3/">Часть 2</a><a href="https://www.instagram.com/remind_me_when/reel/Dg7oQ6oy2XN/">Часть 3</a></div>
+    <div class="parts" data-net="tt"><a href="https://www.tiktok.com/@remind_me_when/video/7719147173954227478">Часть 1</a><a href="https://www.tiktok.com/@remind_me_when/video/7719550801554803990">Часть 2</a><a href="https://www.tiktok.com/@remind_me_when/video/7719582255286455574">Часть 3</a></div>
+    <p class="saved">Героя спасло бы одно напоминание:</p>
+    <div class="push"><img src="../img/apple-touch-icon.png" width="38" height="38" alt=""><div><b>Телефон с собой?</b><span>У подъезда</span></div></div>
+  </div>
+</article>
+</div>
+</main>
+<footer class="wrap"><a href="../">О приложении</a><a href="../support/">Поддержка</a><a href="../privacy/">Конфиденциальность</a></footer>
+<aside class="get" aria-label="Скачать RMW"><div><p><b>Не забывай своё</b>Бесплатно, для iPhone</p><a class="store" href="https://apps.apple.com/app/id6831954343"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>Скачать</a></div></aside>
+<script>
+(function () {
+  function set(n) {
+    document.body.dataset.net = n;
+    document.querySelectorAll('.nets button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.n === n)); });
+    document.querySelectorAll('.cover').forEach(function (a) { a.href = a.dataset[n] || a.dataset.ig || a.dataset.tt; });
+  }
+  document.querySelectorAll('.nets button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.n); }); });
+  // Из TikTok (?tt в ссылке или встроенный браузер) сразу показываем ссылки TikTok
+  if (/[?&]tt\b/.test(location.search) || /tiktok|musical_ly|bytedance/i.test(navigator.userAgent + document.referrer)) set('tt');
+})();
+</script>
+</body>
+</html>
