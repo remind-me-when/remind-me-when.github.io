@@ -129,7 +129,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 <article id="en" data-lang="en" lang="en">
   <h1>Privacy Policy</h1>
   <p class="lead">RMW (“Remind Me When”, “we”) is an iPhone app for reminders that fire at a place or a time, with friends, chat, calls and shared lists. This policy explains what data we process and why.</p>
-  <p class="date">Last updated: 19 November 2026</p>
+  <p class="date">Last updated: 26 December 2026</p>
 
   <div class="band">
     <svg class="rings" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="50" stroke-width="2"/><circle cx="210" cy="210" r="100" stroke-opacity=".7"/><circle cx="210" cy="210" r="150" stroke-opacity=".45"/><circle cx="210" cy="210" r="205" stroke-opacity=".25"/><circle class="dot" cx="210" cy="210" r="9"/></svg>
@@ -150,7 +150,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Friends</dt><dd>Who you are friends with and friend requests.</dd></div>
     <div><dt>Service data</dt><dd>Technical details needed to sync and deliver things: record IDs, timestamps, which friend a message or shared list belongs to, and your push-notification token.</dd></div>
     <div><dt>Location</dt><dd>If you enable “Share my location” in Profile → Privacy, the app sends your <b>last known position</b> (one point, overwritten each time) so that friends can be told when you are near each other. We do not keep a location history. Place reminders themselves are checked on your iPhone and do not need this.<br><span class="opt">Only if you turn it on</span></dd></div>
-    <div><dt>Usage events</dt><dd>A few anonymous-content events linked to your account (for example “app opened”, “reminder created”, “reminder fired”) to understand which features work. They never contain the text of your reminders, places or messages.</dd></div>
+    <div><dt>Usage events</dt><dd>A few anonymous-content events linked to your account (for example “app opened”, “reminder created”, “reminder fired”, “subscription purchased”) to understand which features work. They never contain the text of your reminders, places or messages, or any payment details.</dd></div>
     <div><dt>Calls</dt><dd>To connect a call the server exchanges technical connection data between you and your friend. Audio and video are encrypted between the devices; if a direct connection is not possible, the encrypted stream passes through a relay server that cannot decrypt it.</dd></div>
   </dl>
 
@@ -161,6 +161,8 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Apple and Expo</dt><dd>Deliver push notifications. Apple also provides the App Store, maps and on-device speech recognition.</dd></div>
     <div><dt>Voice and text assistant</dt><dd>If you agree in the app, the phrase you type or say, the names of your places, friends’ names and list names are sent to our server and to Groq (an AI service) to turn it into a reminder. Nothing is stored or used for training; notes and addresses are not sent. Without your consent the phrase is understood on your iPhone by Apple Intelligence or simple built-in rules and is not sent anywhere.</dd></div>
     <div><dt>Address search</dt><dd>When you search for a place, the search text and your approximate position are sent to OpenStreetMap-based search (Photon, Nominatim) or Apple’s search. The text of your reminder is not sent.</dd></div>
+    <div><dt>Weather forecast</dt><dd>If you turn on “Umbrella if rain” for a reminder, the app checks the forecast when you leave that place. Your iPhone asks the Norwegian Meteorological Institute (MET Norway, api.met.no) directly and sends only the coordinates of the place, rounded to about 1 km, without your name, account or the text of the reminder. The service also sees your IP address and keeps it with the coordinates in its access logs in Norway. App versions before 2.0 send the same rounded coordinates to Open-Meteo instead. Weather data: MET Norway, CC BY 4.0.</dd></div>
+    <div><dt>Subscriptions</dt><dd>Premium and Premium Plus are bought through the App Store. Apple takes the payment; we never receive your card or payment details. The app asks the App Store whether your subscription is active and keeps the answer on your iPhone. Deleting your RMW account does not cancel a subscription: cancel it in iPhone Settings → your name → Subscriptions.</dd></div>
   </dl>
 
   <h2 class="sec">Legal basis, retention, your rights</h2>
@@ -175,7 +177,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 <article id="ru" data-lang="ru" lang="ru">
   <h1>Политика конфиденциальности</h1>
   <p class="lead">RMW («Remind Me When», «мы») — приложение для iPhone: напоминания по месту и времени, друзья, чат, звонки и общие списки. Здесь — какие данные мы обрабатываем и зачем.</p>
-  <p class="date">Обновлено 19 ноября 2026</p>
+  <p class="date">Обновлено 26 декабря 2026</p>
 
   <div class="band">
     <svg class="rings" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="50" stroke-width="2"/><circle cx="210" cy="210" r="100" stroke-opacity=".7"/><circle cx="210" cy="210" r="150" stroke-opacity=".45"/><circle cx="210" cy="210" r="205" stroke-opacity=".25"/><circle class="dot" cx="210" cy="210" r="9"/></svg>
@@ -196,7 +198,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Друзья</dt><dd>С кем вы дружите, заявки в друзья.</dd></div>
     <div><dt>Служебные данные</dt><dd>То, что нужно для синхронизации и доставки: идентификаторы записей, время, к какому другу относится сообщение или общий список, токен push-уведомлений.</dd></div>
     <div><dt>Геопозиция</dt><dd>Если в «Профиль → Приватность» включено «Делиться местоположением», приложение отправляет <b>последнюю точку</b> (одну, каждый раз перезаписывается), чтобы друзья узнали, что вы рядом. Историю перемещений мы не храним. Напоминания по месту проверяются на самом iPhone, для них это не нужно.<br><span class="opt">Только если включите</span></dd></div>
-    <div><dt>События использования</dt><dd>Несколько событий без содержимого, привязанных к аккаунту (например «открыл приложение», «создал напоминание», «напоминание сработало»), чтобы понимать, какие функции работают. Текста напоминаний, мест и сообщений в них нет.</dd></div>
+    <div><dt>События использования</dt><dd>Несколько событий без содержимого, привязанных к аккаунту (например «открыл приложение», «создал напоминание», «напоминание сработало», «оформил подписку»), чтобы понимать, какие функции работают. Текста напоминаний, мест, сообщений и платёжных данных в них нет.</dd></div>
     <div><dt>Звонки</dt><dd>Чтобы соединить звонок, сервер передаёт служебные данные соединения между вами и другом. Звук и видео шифруются между устройствами; если прямое соединение невозможно, зашифрованный поток идёт через сервер-ретранслятор, который не может его расшифровать.</dd></div>
   </dl>
 
@@ -207,6 +209,8 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Apple и Expo</dt><dd>Доставляют push-уведомления. Apple также — App Store, карты и распознавание речи на устройстве.</dd></div>
     <div><dt>Голосовой и текстовый помощник</dt><dd>Если вы согласились в приложении, фраза, которую вы написали или сказали, названия ваших мест, имена друзей и названия списков отправляются на наш сервер и в Groq (сервис ИИ), чтобы превратить её в напоминание. Ничего не хранится и не используется для обучения; заметки и адреса не отправляются. Без согласия фраза разбирается на iPhone — Apple Intelligence или простыми правилами — и никуда не уходит.</dd></div>
     <div><dt>Поиск адресов</dt><dd>Когда вы ищете место, текст запроса и примерная позиция уходят в поиск на основе OpenStreetMap (Photon, Nominatim) или в поиск Apple. Текст напоминания туда не уходит.</dd></div>
+    <div><dt>Прогноз погоды</dt><dd>Если в напоминании включён «Зонт, если дождь», приложение смотрит прогноз, когда вы уходите из этого места. iPhone сам обращается в Норвежский метеорологический институт (MET Norway, api.met.no) и отправляет только координаты места, округлённые примерно до 1 км, — без имени, аккаунта и текста напоминания. Сервис также видит ваш IP-адрес и хранит его вместе с координатами в своих журналах в Норвегии. Версии приложения до 2.0 отправляют такие же округлённые координаты не туда, а в Open-Meteo. Данные о погоде: MET Norway, CC BY 4.0.</dd></div>
+    <div><dt>Подписки</dt><dd>Premium и Premium Plus оформляются через App Store. Оплату принимает Apple, данные карты и платежа мы не получаем. Приложение узнаёт у App Store, действует ли подписка, и хранит ответ на вашем iPhone. Удаление аккаунта RMW подписку не отменяет: отменить её можно в настройках iPhone → ваше имя → «Подписки».</dd></div>
   </dl>
 
   <h2 class="sec">Основания, сроки, ваши права</h2>
@@ -221,7 +225,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 <article id="lt" data-lang="lt" lang="lt">
   <h1>Privatumo politika</h1>
   <p class="lead">RMW („Remind Me When“, „mes“) – „iPhone“ programėlė priminimams pagal vietą ir laiką, su draugais, pokalbiais, skambučiais ir bendrais sąrašais.</p>
-  <p class="date">Atnaujinta 2026 m. lapkričio 19 d.</p>
+  <p class="date">Atnaujinta 2026 m. gruodžio 26 d.</p>
 
   <div class="band">
     <svg class="rings" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="50" stroke-width="2"/><circle cx="210" cy="210" r="100" stroke-opacity=".7"/><circle cx="210" cy="210" r="150" stroke-opacity=".45"/><circle cx="210" cy="210" r="205" stroke-opacity=".25"/><circle class="dot" cx="210" cy="210" r="9"/></svg>
@@ -242,7 +246,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Draugai</dt><dd>Su kuo draugaujate, kvietimai.</dd></div>
     <div><dt>Tarnybiniai duomenys</dt><dd>Įrašų ID, laikas, kuriam draugui priklauso žinutė ar sąrašas, pranešimų žetonas.</dd></div>
     <div><dt>Vieta</dt><dd>Įjungus „Dalytis vieta“, siunčiama <b>paskutinė vieta</b> (vienas taškas, kaskart perrašomas), kad draugai sužinotų, kai esate šalia. Judėjimo istorijos nesaugome.<br><span class="opt">Tik įjungus</span></dd></div>
-    <div><dt>Naudojimo įvykiai</dt><dd>Keli įvykiai be turinio (pvz., „atidarė programėlę“, „sukūrė priminimą“), susieti su paskyra.</dd></div>
+    <div><dt>Naudojimo įvykiai</dt><dd>Keli įvykiai be turinio (pvz., „atidarė programėlę“, „sukūrė priminimą“, „įsigijo prenumeratą“), susieti su paskyra. Mokėjimo duomenų juose nėra.</dd></div>
     <div><dt>Skambučiai</dt><dd>Garsas ir vaizdas šifruojami tarp įrenginių; jei reikia, užšifruotas srautas eina per retransliavimo serverį, kuris jo iššifruoti negali.</dd></div>
   </dl>
 
@@ -253,6 +257,8 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <div><dt>Apple ir Expo</dt><dd>Pranešimai.</dd></div>
     <div><dt>Asistentas</dt><dd>Jei sutinkate programėlėje, frazė, vietų pavadinimai, draugų vardai ir sąrašų pavadinimai siunčiami į mūsų serverį ir Groq (DI paslaugą). Niekas nesaugoma ir nenaudojama mokymui. Be sutikimo frazė apdorojama iPhone įrenginyje (Apple Intelligence arba taisyklės).</dd></div>
     <div><dt>Adresų paieška</dt><dd>OpenStreetMap paieška (Photon, Nominatim) ir Apple paieška gauna užklausos tekstą ir apytikslę vietą.</dd></div>
+    <div><dt>Orų prognozė</dt><dd>Jei priminime įjungtas skėtis lietaus atveju, programėlė patikrina prognozę, kai išeinate iš tos vietos. „iPhone“ tiesiogiai kreipiasi į Norvegijos meteorologijos institutą (MET Norway, api.met.no) ir siunčia tik vietos koordinates, suapvalintas maždaug iki 1 km, – be vardo, paskyros ir priminimo teksto. Tarnyba taip pat mato jūsų IP adresą ir saugo jį kartu su koordinatėmis savo žurnaluose Norvegijoje. Programėlės versijos iki 2.0 tokias pat suapvalintas koordinates siunčia ne ten, o į „Open-Meteo“. Orų duomenys: MET Norway, CC BY 4.0.</dd></div>
+    <div><dt>Prenumeratos</dt><dd>„Premium“ ir „Premium Plus“ perkamos per „App Store“. Mokėjimą priima „Apple“, kortelės ir mokėjimo duomenų mes negauname. Programėlė sužino iš „App Store“, ar prenumerata galioja, ir atsakymą saugo jūsų „iPhone“. Ištrynus RMW paskyrą prenumerata neatšaukiama: ją atšaukite „iPhone“ nustatymuose → jūsų vardas → „Prenumeratos“.</dd></div>
   </dl>
 
   <h2 class="sec">Teisinis pagrindas ir jūsų teisės</h2>
