@@ -18,7 +18,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.className = 'js';</script>
+<script>
+/* ===== ЗИМА =====
+   Плашка «Зимнее обновление 2.0» на первом экране: true — видна, false — скрыта.
+   Публиковать с true можно только с того дня, как 2.0 вышла в App Store. Сейчас true — для показа. */
+var SHOW_UPDATE_2_0 = true;
+/* Снег, сугробы и шапка — сами с 1 декабря по 14 января включительно, по дате посетителя
+   (как в приложении: src/season.ts). Плашка вне сезона тоже не видна. */
+(function (root, now) {
+  var winter = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 14);
+  root.className = 'js' + (winter ? ' winter' : '') + (winter && SHOW_UPDATE_2_0 ? ' update-2-0' : '');
+  if (!winter) return;
+  // Полоса браузера — в цвет зимнего неба (--sky).
+  document.querySelector('meta[name="theme-color"][media*="light"]').content = '#CFDCF6';
+  document.querySelector('meta[name="theme-color"][media*="dark"]').content = '#141D38';
+})(document.documentElement, new Date());
+</script>
 <style>
 :root {
   --mist: #ECEFF5; --card: #FBFCFE; --cobalt: #2D47C7; --cobalt-deep: #1F3496; --band: #2D47C7;
@@ -202,6 +217,36 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 calc(28px + env(safe
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 
+/* Зима: всё под классом .winter на <html>, вне сезона страница прежняя */
+.hat, .badge-2-0 { display: none; }
+.winter {
+  --sky: #CFDCF6; --flake: #FFFFFF; --snow: #FFFFFF; --snow-low: #D3E0FA; --snow-shade: #A9BDE8; --ground: #F8FAFF; --plate: rgba(255,255,255,.62);
+}
+@media (prefers-color-scheme: dark) {
+  .winter { --sky: #141D38; --flake: #C9D6F7; --snow: #E4EBFB; --snow-low: #A9BAE6; --snow-shade: #55679F; --ground: #1A2340; --plate: rgba(138,157,245,.13); }
+}
+.winter body { background: linear-gradient(var(--sky), var(--mist) 820px) no-repeat var(--mist); }
+.snow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.hero .snow { top: -90px; height: calc(100% + 90px); }
+.drift { position: absolute; left: 0; bottom: 100%; width: 100%; overflow: visible; pointer-events: none; display: block; }
+.drift.cap { bottom: auto; top: 0; height: 1px; }
+.drift .hi { stop-color: var(--snow); } .drift .lo { stop-color: var(--snow-low); }
+.drift .under { fill: var(--snow-shade); }
+.drift .hill { fill: var(--ground); }
+.ledge { position: relative; }
+.winter .hat { display: block; position: absolute; overflow: visible; pointer-events: none; transform: rotate(-24deg); }
+.winter .brand { position: relative; }
+.winter .brand .hat { width: 36px; left: -14px; top: -13px; }
+.winter .final .badge { position: relative; display: inline-block; }
+.winter .final .badge .hat { width: 98px; left: -38px; top: -36px; }
+.winter .final { position: relative; background: linear-gradient(transparent, var(--sky)); padding-bottom: 190px; }
+.winter .final .wrap { position: relative; z-index: 1; }
+.winter footer { position: relative; border-top: 0; background: var(--ground); }
+.update-2-0 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.update-2-0 .cta .note { flex-basis: 100%; margin-top: 0; }
+.update-2-0 .badge-2-0 { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 10px 18px 10px 12px; border-radius: 16px; background: var(--plate); font-weight: 600; font-size: 16px; line-height: 1.25; }
+.badge-2-0 .ico { width: 28px; height: 28px; stroke-width: 1.6; }
+
 @media (max-width: 960px) {
   .hero .wrap, .story { grid-template-columns: 1fr; gap: 40px; }
   .hero .lead { max-width: 40ch; }
@@ -221,6 +266,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
   .private { border-radius: 30px; }
   .private .radar { width: 420px; height: 420px; margin-top: -210px; right: -230px; }
   footer .spacer { display: none; }
+  .update-2-0 .cta .badge-2-0 { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .hero h1 .w, .js .hero .lead, .js .hero .cta, .js .more > div { animation: none; opacity: 1; transform: none; transition: none; }
@@ -232,9 +278,20 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Шапка та же, что на зимней иконке приложения (assets/winter/app.icon), отражена влево. -->
+  <symbol id="hat" viewBox="0 20 454 350">
+    <g transform="matrix(-1 0 0 1 454 0)">
+      <path fill="#F22A1F" d="M44 296C58 190 118 44 232 32 322 23 380 84 396 172 366 134 330 122 300 130 334 176 350 232 354 296Z"/>
+      <path fill="#BC1A14" d="M300 130C330 122 366 134 396 172 372 160 338 158 318 158Z"/>
+      <g fill="#BFCDEC" transform="translate(0 11)"><path d="M54 262C150 244 250 244 346 262 372 267 390 286 390 310 390 336 370 356 344 354 248 340 152 340 56 354 30 356 10 336 10 310 10 286 28 267 54 262Z"/><circle cx="398" cy="186" r="46"/></g>
+      <g fill="#FFF"><path d="M54 262C150 244 250 244 346 262 372 267 390 286 390 310 390 336 370 356 344 354 248 340 152 340 56 354 30 356 10 336 10 310 10 286 28 267 54 262Z"/><circle cx="398" cy="186" r="46"/></g>
+    </g>
+  </symbol>
+</svg>
 <header>
   <div class="wrap">
-    <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt="" width="38" height="38"><span><b>RMW</b><small>Remind Me When</small></span></a>
+    <a class="brand" href="./"><img src="img/apple-touch-icon.png" alt="" width="38" height="38"><svg class="hat" viewBox="0 20 454 350" aria-hidden="true"><use href="#hat"/></svg><span><b>RMW</b><small>Remind Me When</small></span></a>
     <span class="spacer"></span>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-set="en" lang="en">EN</button>
@@ -261,6 +318,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
       <p class="lead" data-i="lead">Купить хлеб — у магазина. Выключить утюг — на выходе из дома. Отдать книгу — когда друг рядом. Позвонить маме — в 7 вечера.</p>
       <div class="cta">
         <a class="store big" href="https://apps.apple.com/app/id6831954343"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small data-i="dl">Загрузите в</small>App Store</span></a>
+        <p class="badge-2-0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25l-16.4 9.5"/><path d="M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M3.9 10.5l3.1-1.3-.6-3.3M20.1 13.5l-3.1 1.3.6 3.3M20.1 10.5l-3.1-1.3.6-3.3M3.9 13.5l3.1 1.3-.6 3.3"/></svg><span data-i="winter">Зимнее обновление 2.0</span></p>
         <p class="note" data-i="note">Бесплатно, для iPhone</p>
       </div>
     </div>
@@ -388,6 +446,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 </section>
 
 <div class="wrap">
+  <div class="ledge">
   <div class="private" id="private">
     <svg class="radar" viewBox="0 0 620 620" aria-hidden="true">
       <circle cx="310" cy="310" r="70" stroke-opacity=".7" stroke-width="2"/>
@@ -402,11 +461,12 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     <p data-i="pc">Места, напоминания и списки шифруются на телефоне до отправки. На сервере они лежат в виде, который мы сами прочитать не можем. Рекламы и продажи данных нет.</p>
     <a href="privacy/" data-i="pLink">Как устроена приватность</a>
   </div>
+  </div>
 </div>
 
 <div class="final">
   <div class="wrap">
-    <img src="img/icon.png" alt="" width="104" height="104">
+    <span class="badge"><img src="img/icon.png" alt="" width="104" height="104"><svg class="hat" viewBox="0 20 454 350" aria-hidden="true"><use href="#hat"/></svg></span>
     <h2 data-i="h2d">Хватит держать всё в голове</h2>
     <a class="store big" href="https://apps.apple.com/app/id6831954343"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span><small data-i="dl">Загрузите в</small>App Store</span></a>
   </div>
@@ -432,6 +492,7 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
   // ---------- Тексты ----------
   var en = {
     get: 'Get', dl: 'Download on the', note: 'Free, for iPhone', now: 'now',
+    winter: 'Winter update 2.0',
     h1: 'Reminders for every&nbsp;occasion',
     lead: 'Buy bread at the store. Unplug the iron on your way out. Return a book when your friend is nearby. Call mom at 7 pm.',
     wheelAria: 'Day wheel from the app: spin it to see the plan for another day', hint: 'Spin the wheel',
@@ -763,6 +824,138 @@ footer a { text-decoration: none; color: var(--ink-2); padding: 6px 0; }
     dot.removeAttribute('transform');
     whenVisible(document.querySelector('.map'), function () { if (!running) { running = true; run(); } }, function () { running = false; clear(); }, 0.45);
   })();
+
+  // ---------- Зима ----------
+  // Снег: один canvas позади содержимого. Идёт, только пока блок на экране и вкладка открыта;
+  // при «Уменьшении движения» — один неподвижный кадр. 30 кадров в секунду: снег медленный, телефону легче.
+  // melt — к низу тает; quiet — мелкий текст, за которым снежинки бледнее, чтобы не путались с буквами.
+  function snow(host, melt, quiet) {
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    if (!ctx) return;
+    cv.className = 'snow';
+    cv.setAttribute('aria-hidden', 'true');
+    host.insertBefore(cv, host.firstChild);
+    var W = 0, H = 0, flakes = [], raf = 0, last = 0, onScreen = false, color = '#fff', calm = [];
+    function dim(x, y) { return calm.some(function (r) { return x > r[0] && x < r[2] && y > r[1] && y < r[3]; }) ? 0.3 : 1; }
+    function make(i) {
+      var star = i % 6 === 0, r = star ? 5 + Math.random() * 3 : 1 + Math.random() * 2, x = Math.random() * W, y = Math.random() * H;
+      return { star: star, r: r, x: x, y: y, d: dim(x, y), v: star ? 22 + r : 14 + r * 9,
+        a: star ? 0.75 : 0.5 + Math.random() * 0.45, sway: 6 + Math.random() * 14, w: 0.3 + Math.random() * 0.5, p: Math.random() * 6.28 };
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+      flakes.forEach(function (f) {
+        var x = f.x + Math.sin(t * f.w + f.p) * f.sway, k;
+        f.d += (dim(x, f.y) - f.d) * 0.15;
+        ctx.globalAlpha = f.a * f.d * (melt ? Math.max(0, Math.min(1, (H - f.y) / 220)) : 1);
+        ctx.beginPath();
+        if (!f.star) { ctx.arc(x, f.y, f.r, 0, 6.29); ctx.fill(); return; }
+        for (k = 0; k < 6; k++) {
+          var a = k * Math.PI / 3 + t * f.w * 0.5 + f.p, c = Math.cos(a), s = Math.sin(a), q = f.r * 0.58, b = f.r * 0.34;
+          ctx.moveTo(x, f.y); ctx.lineTo(x + c * f.r, f.y + s * f.r);
+          ctx.moveTo(x + c * q + Math.cos(a + 0.9) * b, f.y + s * q + Math.sin(a + 0.9) * b);
+          ctx.lineTo(x + c * q, f.y + s * q);
+          ctx.lineTo(x + c * q + Math.cos(a - 0.9) * b, f.y + s * q + Math.sin(a - 0.9) * b);
+        }
+        ctx.stroke();
+      });
+    }
+    function frame(ts) {
+      raf = requestAnimationFrame(frame);
+      if (last && ts - last < 30) return;
+      var dt = Math.min(0.05, (ts - (last || ts)) / 1000); last = ts;
+      flakes.forEach(function (f) { f.y += f.v * dt; if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; } });
+      draw(ts / 1000);
+    }
+    function update() {
+      var go = onScreen && !document.hidden && !reduce;
+      if (go && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    function fit() {
+      var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, window.devicePixelRatio || 1);
+      if (!w) return;
+      var o = cv.getBoundingClientRect();
+      calm = [].map.call(quiet || [], function (el) { var b = el.getBoundingClientRect(); return [b.left - o.left - 12, b.top - o.top - 8, b.right - o.left + 12, b.bottom - o.top + 8]; });
+      if (w === W && h === H) return;
+      flakes.forEach(function (f) { f.x *= w / W; f.y *= h / H; });
+      W = w; H = h;
+      cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(Math.max(26, Math.min(60, w * h / 17000)));
+      flakes.length = Math.min(flakes.length, n);
+      while (flakes.length < n) flakes.push(make(flakes.length));
+      paint();
+    }
+    function paint() { color = getComputedStyle(cv).getPropertyValue('--flake').trim() || '#fff'; draw(performance.now() / 1000); }
+    fit();
+    onResize(cv, fit);
+    whenVisible(cv, function () { onScreen = true; update(); }, function () { onScreen = false; update(); }, 0.01);
+    document.addEventListener('visibilitychange', update);
+    dark.addEventListener && dark.addEventListener('change', paint);
+  }
+
+  function onResize(el, fn) {
+    if ('ResizeObserver' in window) new ResizeObserver(fn).observe(el); else window.addEventListener('resize', fn);
+  }
+
+  // Сугробы рисуем под настоящую ширину блока: растянутая картинка сплющила бы волны.
+  // cap — шапка снега на верхней кромке карточки со скруглением radius, без него — земля над подвалом.
+  function drift(host, cap) {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), W = 0;
+    var id = 'snow-' + document.querySelectorAll('.drift').length;
+    svg.setAttribute('class', cap ? 'drift cap' : 'drift');
+    svg.setAttribute('aria-hidden', 'true');
+    host.appendChild(svg);
+    function path(cls, d) { return '<path class="' + cls + '" d="' + d + '"/>'; }
+    // Гладкая линия через точки (Катмулл — Ром).
+    function curve(p) {
+      return p.slice(1).map(function (b, i) {
+        var a = p[i], z = p[i - 1] || a, c = p[i + 2] || b;
+        return 'C' + [a[0] + (b[0] - z[0]) / 6, a[1] + (b[1] - z[1]) / 6, b[0] - (c[0] - a[0]) / 6, b[1] - (c[1] - a[1]) / 6, b[0], b[1]]
+          .map(function (v) { return v.toFixed(1); }).join(' ');
+      }).join('');
+    }
+    // Свой «случай» с постоянным началом: при смене ширины сугроб не прыгает.
+    function wave(from, to, step, lo, hi, seed) {
+      var pts = [], x = from, up = true;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      while ((x += step * (0.6 + rnd() * 0.8)) < to - step * 0.5) {
+        var y = up ? hi : lo; up = !up;
+        pts.push([x, y + (lo + hi - 2 * y) * rnd() * 0.45]);
+      }
+      return pts;
+    }
+    function render() {
+      var w = host.clientWidth;
+      if (!w || w === W) return;
+      W = w;
+      if (!cap) {
+        var hill = [[0, -20]].concat(wave(0, w, Math.max(110, w / 9), -14, -52, 11), [[w, -26]]);
+        svg.setAttribute('height', '1');
+        svg.innerHTML = path('hill', 'M0 2 L' + hill[0].join(' ') + curve(hill) + ' L' + w + ' 2Z');
+        return;
+      }
+      var r = parseFloat(getComputedStyle(cap).borderTopLeftRadius), a = r * 0.42, b = w - a;
+      var top = [[a, 5], [a + 10, -4]].concat(wave(a + 10, b - 10, 58, -5, -18, 7), [[b - 10, -4], [b, 5]]);
+      var low = [[b, 5]].concat(wave(a + 6, b - 6, 27, 3, 14, 23).reverse(), [[a, 5]]);
+      var d = 'M' + top[0].join(' ') + curve(top) + curve(low) + 'Z';
+      svg.innerHTML = '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="16"><stop class="hi"/><stop class="lo" offset="1"/></linearGradient>' +
+        '<g transform="translate(0 2)">' + path('under', d) + '</g><path fill="url(#' + id + ')" d="' + d + '"/>';
+    }
+    render();
+    onResize(host, render);
+  }
+
+  if (document.documentElement.classList.contains('winter')) {
+    snow(document.querySelector('.hero'), true, document.querySelectorAll('.hero .lead, .hero .cta, .hero .hint'));
+    snow(document.querySelector('.final'));
+    drift(document.querySelector('.widget'), document.querySelector('.widget'));
+    drift(document.querySelector('.ledge'), document.getElementById('private'));
+    drift(document.querySelector('footer'));
+  }
 
   // ---------- Остальное ----------
   var more = document.getElementById('more');
